@@ -33,6 +33,10 @@ source "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 # Emacs-style keybindings
 bindkey -e
 
+bindkey '^[[A' up-line-or-history
+bindkey '^[[B' down-line-or-history
+bindkey '^R'   history-incremental-search-backward
+
 # ======================
 # History Configuration
 # ======================
