@@ -3,7 +3,7 @@
 # ======================
 
 [[ $TERM == "dumb" ]] && unsetopt zle && PS1='$ ' && return
-export ZSH=$HOME/.zsh
+export ZSH="$HOME/.zsh"
 export TERM='xterm-256color'
 export GPG_TTY=$(tty)
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=14'
@@ -14,17 +14,17 @@ export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=14'
 
 # Clone zsh-autosuggestions if not already installed
 if [ ! -d "$ZSH/zsh-autosuggestions" ]; then
-  git clone https://github.com/zsh-users/zsh-autosuggestions $ZSH/zsh-autosuggestions
+  git clone https://github.com/zsh-users/zsh-autosuggestions "$ZSH/zsh-autosuggestions"
 fi
 
 if [ ! -d "$ZSH/zsh-syntax-highlighting" ]; then
-  git clone https://github.com/zsh-users/zsh-syntax-highlighting $ZSH/zsh-syntax-highlighting
+  git clone https://github.com/zsh-users/zsh-syntax-highlighting "$ZSH/zsh-syntax-highlighting"
 fi
 
 # Source plugins and configurations
-source $HOME/.profile
-source $HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
-source $HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+source "$HOME/.profile"
+source "$HOME/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$HOME/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
 # ======================
 # Keybindings
@@ -108,7 +108,7 @@ lxc-gentoo-run() {
 # Run a command on the host and all running Gentoo LXC containers
 run-in-all() {
     echo ">>>> Enter host"
-    sudo $@
+    sudo "$@"
     echo "<<<< Exit host"
     for container in $(lxc list volatile.last_state.power=RUNNING image.os=Gentoo -c n --format csv); do
         echo ">>>> Enter $container"
