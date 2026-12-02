@@ -97,7 +97,11 @@ web-paste() {
 
 # Pull latest changes for all Git repositories in the current directory
 git-pull-all() {
-    find . -type d -mindepth 1 -maxdepth 1 -exec git --git-dir={}/.git --work-tree=$PWD/{} pull origin master \;
+  for repo in ./*/; do
+    [[ -d "${repo}.git" ]] || continue
+    printf '>>>> %s\n' "$repo"
+    git -C "$repo" pull
+  done
 }
 
 # Run a command in all running Gentoo LXC containers
